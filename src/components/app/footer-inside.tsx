@@ -13,7 +13,6 @@ import Icon__X from "@/components/assets/icon__x";
 import Icon__Youtube from "@/components/assets/icon__youtube";
 import { Database } from "@/supabase/supabase";
 import { ReactNode } from "react";
-import Image from "next/image";
 import { LangLink } from "./lang-link";
 import Link from "next/link";
 //
@@ -142,11 +141,12 @@ export default function FooterInside({
                         image?: string;
                       };
                       const img = jValue.image ? (
-                        <Image
-                          fill
-                          className="size-full object-fill"
+                        <img
+                          className="absolute inset-0 size-full object-fill"
                           alt={jValue.value || item.type!}
                           src={jValue.image}
+                          loading="lazy"
+                          decoding="async"
                         />
                       ) : null;
                       return jValue.value ? (

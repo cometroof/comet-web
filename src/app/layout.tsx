@@ -58,7 +58,7 @@ export async function generateMetadata({
   };
 }
 
-export const revalidate = 300;
+export const revalidate = 7200;
 
 export default function RootLayout({
   children,

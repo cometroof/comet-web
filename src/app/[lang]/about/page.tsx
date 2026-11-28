@@ -11,7 +11,7 @@ import AboutUsPage__Distribution from "./distribution";
 import FooterNew from "@/app/footer";
 import { Metadata } from "next";
 
-export const revalidate = 300;
+export const revalidate = 7200;
 
 export async function generateMetadata({
   params,

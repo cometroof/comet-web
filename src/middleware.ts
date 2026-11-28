@@ -18,8 +18,21 @@ function getLocale(request: NextRequest): string {
   return defaultLocale;
 }
 
+// Legacy pagination: /project?page=2 -> /project/page/2 (page 1 -> base path)
+const LEGACY_PAGINATED = /^(\/(?:en|id)\/(?:project|project\/category\/[^/]+|article))\/?$/;
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const legacy = LEGACY_PAGINATED.exec(pathname);
+  const pageParam = request.nextUrl.searchParams.get("page");
+  if (legacy && pageParam !== null) {
+    const url = request.nextUrl.clone();
+    const n = Number(pageParam);
+    url.searchParams.delete("page");
+    url.pathname = Number.isInteger(n) && n >= 2 ? `${legacy[1]}/page/${n}` : legacy[1];
+    return NextResponse.redirect(url, 308);
+  }
 
   // Check if there is any supported locale in the pathname
   const pathnameHasLocale = locales.some(

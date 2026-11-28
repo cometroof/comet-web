@@ -1,5 +1,4 @@
 import supabaseClient from "@/supabase/client";
-import Image from "next/image";
 import { ReactNode } from "react";
 
 async function getCoverData(typeValue: string) {
@@ -29,11 +28,11 @@ export default async function DynamicBannerOld({
       <div className="size-full relative">
         {cover.image &&
           (optimized ? (
-            <Image
+            <img
               src={cover.image}
               alt={`image-${typeValue}`}
-              className="size-full object-cover"
-              fill
+              className="absolute inset-0 size-full object-cover"
+              loading="eager"
             />
           ) : (
             <img

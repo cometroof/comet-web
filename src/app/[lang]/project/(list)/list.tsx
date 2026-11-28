@@ -1,9 +1,9 @@
 import { LangLink } from "@/components/app/lang-link";
 import PaginationBrand from "@/components/app/pagination-brand";
 import supabaseClient from "@/supabase/client";
-import Image from "next/image";
+import { notFound } from "next/navigation";
 
-const ITEMS_PER_PAGE = 12;
+export const ITEMS_PER_PAGE = 12;
 
 const getData = async (categorySlug?: string, page: number = 1) => {
   const from = (page - 1) * ITEMS_PER_PAGE;
@@ -49,18 +49,57 @@ const getData = async (categorySlug?: string, page: number = 1) => {
   return { projects, total: count };
 };
 
+// Remaining page numbers (2..total) as strings, for generateStaticParams.
+export async function getRemainingProjectPages(
+  categorySlug?: string
+): Promise<string[]> {
+  try {
+    let count: number | null = null;
+    if (categorySlug) {
+      const { data: category } = await supabaseClient
+        .from("project_categories")
+        .select("id")
+        .eq("slug", categorySlug)
+        .is("deleted_at", null)
+        .single();
+      if (!category) return [];
+      const res = await supabaseClient
+        .from("projects")
+        .select("id,project_category_relations!inner(category_id)", {
+          count: "exact",
+          head: true,
+        })
+        .eq("project_category_relations.category_id", category.id);
+      count = res.count;
+    } else {
+      const res = await supabaseClient
+        .from("projects")
+        .select("id", { count: "exact", head: true });
+      count = res.count;
+    }
+    const totalPages = Math.ceil((count || 0) / ITEMS_PER_PAGE);
+    return Array.from({ length: Math.max(totalPages - 1, 0) }, (_, i) =>
+      String(i + 2)
+    );
+  } catch {
+    return [];
+  }
+}
+
 export default async function ProjectPage__List({
   category,
-  searchParams,
+  page = 1,
 }: {
   category?: string;
-  searchParams?: { page?: string };
+  page?: number;
 }) {
-  const currentPage = Number(searchParams?.page) || 1;
+  const currentPage = page;
 
   const data = await getData(category || "", currentPage);
 
   const totalPages = Math.ceil((data?.total || 0) / ITEMS_PER_PAGE);
+
+  if (currentPage > 1 && (!data || currentPage > totalPages)) notFound();
 
   if (!data || data.projects?.length === 0) {
     return (
@@ -88,13 +127,14 @@ export default async function ProjectPage__List({
               >
                 <div className="aspect-[4/3] relative w-full overflow-hidden">
                   {highlightImage && (
-                    <Image
+                    <img
                       width={400}
                       height={300}
                       className="size-full object-cover transition-all duration-300 group-hover:scale-125"
                       alt={d.name}
                       src={highlightImage.image_url}
-                      unoptimized
+                      loading="lazy"
+                      decoding="async"
                     />
                   )}
                 </div>

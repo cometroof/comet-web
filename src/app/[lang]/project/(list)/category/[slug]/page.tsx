@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ProjectPage__List from "../../list";
 import supabaseClient from "@/supabase/client";
 
-export const revalidate = 300;
+export const revalidate = 7200;
 
 export async function generateStaticParams() {
   const { data: categories } = await supabaseClient
@@ -48,12 +48,9 @@ export async function generateMetadata({
 
 export default async function ProjectCategoryPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
 }) {
   const { slug } = await params;
-  const aSearchParams = await searchParams;
-  return <ProjectPage__List category={slug} searchParams={aSearchParams} />;
+  return <ProjectPage__List category={slug} />;
 }

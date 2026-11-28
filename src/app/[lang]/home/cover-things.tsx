@@ -4,7 +4,6 @@ import { ParamsLang } from "../types-general";
 import { memo, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import BrandButton from "@/components/app/brand-button";
-import Image from "next/image";
 import { Database } from "@/supabase/supabase";
 import { LangLink } from "@/components/app/lang-link";
 
@@ -33,15 +32,16 @@ interface IHeroContent {
 }
 
 const HeroImage = ({ src, alt, isActive }: IHeroImage) => (
-  <Image
+  <img
     alt={alt}
     src={src}
     className={cn(
       "absolute left-0 top-0 size-full object-cover transition-all",
       isActive ? "opacity-100 duration-700" : "opacity-0 duration-700",
     )}
-    fill
-    quality={100}
+    loading="eager"
+    fetchPriority={isActive ? "high" : "auto"}
+    decoding="async"
   />
 );
 

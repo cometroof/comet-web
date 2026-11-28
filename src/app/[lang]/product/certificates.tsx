@@ -1,6 +1,5 @@
 import supabaseClient from "@/supabase/client";
 import { ParamsLang } from "../types-general";
-import Image from "next/image";
 
 const getCertificatesData = async () => {
   return (
@@ -36,12 +35,13 @@ export default async function ProductPage__Certificates({ lang }: ParamsLang) {
                     className="size-10 relative text-white"
                     style={{ filter: "brightness(0) invert(1)" }}
                   >
-                    <Image
+                    <img
                       width={400}
                       height={400}
                       alt={cert.name}
                       src={cert.image!}
-                      unoptimized
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   {(cert.label_name || cert.name) && (

@@ -1,7 +1,7 @@
 import HomePage from "./home";
 import { ParamsLang } from "./types-general";
 
-export const revalidate = 300;
+export const revalidate = 7200;
 
 export default async function Home({
   params,

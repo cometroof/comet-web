@@ -16,6 +16,9 @@ export default function Pagination({
   className,
 }: PaginationProps) {
   const pathname = usePathname();
+  const basePath = pathname.replace(/\/page\/\d+$/, "");
+  const pageHref = (n: number) =>
+    n === 1 ? basePath : `${basePath}/page/${n}`;
 
   if (totalPages <= 1) return null;
 
@@ -69,7 +72,7 @@ export default function Pagination({
       {/* Previous button */}
       {currentPage > 1 ? (
         <LangLink
-          href={`${pathname}?page=${currentPage - 1}`}
+          href={pageHref(currentPage - 1)}
           className="flex items-center justify-center w-10 h-10 text-app-black border border-gray-300 hover:bg-gray-100 transition-colors"
         >
           <svg
@@ -125,7 +128,7 @@ export default function Pagination({
         return (
           <LangLink
             key={pageNumber}
-            href={`${pathname}?page=${pageNumber}`}
+            href={pageHref(pageNumber)}
             className={cn(
               "flex items-center justify-center w-10 h-10 border transition-colors font-medium",
               isActive
@@ -141,7 +144,7 @@ export default function Pagination({
       {/* Next button */}
       {currentPage < totalPages ? (
         <LangLink
-          href={`${pathname}?page=${currentPage + 1}`}
+          href={pageHref(currentPage + 1)}
           className="flex items-center justify-center w-10 h-10 text-app-black border border-gray-300 hover:bg-gray-100 transition-colors"
         >
           <svg

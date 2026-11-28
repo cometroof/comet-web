@@ -17,6 +17,9 @@ export default function PaginationBrand({
   className,
 }: PaginationProps) {
   const pathname = usePathname();
+  const basePath = pathname.replace(/\/page\/\d+$/, "");
+  const pageHref = (n: number) =>
+    n === 1 ? basePath : `${basePath}/page/${n}`;
 
   if (totalPages <= 1) return null;
 
@@ -73,7 +76,7 @@ export default function PaginationBrand({
       {/* Previous button */}
       {currentPage > 1 ? (
         <LangLink
-          href={`${pathname}?page=${currentPage - 1}`}
+          href={pageHref(currentPage - 1)}
           className="flex items-center justify-center w-10 h-10 text-primary hover:bg-gray-100 mr-4 [&>svg]:translate-x-2 hover:[&>svg]:translate-x-0 overflow-hidden [&>svg]:transition-all"
         >
           <Icon__LongArrow className="-rotate-y-180" />
@@ -103,7 +106,7 @@ export default function PaginationBrand({
         return (
           <LangLink
             key={pageNumber}
-            href={`${pathname}?page=${pageNumber}`}
+            href={pageHref(pageNumber)}
             className={cn(
               "flex items-center justify-center w-10 h-10 transition-colors font-medium px-2  hover:bg-app-light-gray",
               isActive ? "text-app-red" : "text-app-black"
@@ -117,7 +120,7 @@ export default function PaginationBrand({
       {/* Next button */}
       {currentPage < totalPages ? (
         <LangLink
-          href={`${pathname}?page=${currentPage + 1}`}
+          href={pageHref(currentPage + 1)}
           className="flex items-center justify-center w-10 h-10 text-primary hover:bg-gray-100 transition-colors ml-4  overflow-hidden [&>svg]:-translate-x-2 [&>svg]:transition-all hover:[&>svg]:translate-x-0"
         >
           <Icon__LongArrow />

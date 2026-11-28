@@ -70,7 +70,7 @@ export async function generateMetadata({
   return {};
 }
 
-export const revalidate = 300;
+export const revalidate = 7200;
 
 export default async function ProductDetail({
   params,

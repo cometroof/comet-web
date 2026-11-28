@@ -8,7 +8,7 @@ import { cleanHTML } from "../utils/utils";
 import { Metadata } from "next";
 import StickyWrapper from "@/components/app/sticky-wrapper";
 
-export const revalidate = 300;
+export const revalidate = 7200;
 
 export async function generateMetadata({
   params,

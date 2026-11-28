@@ -1,6 +1,5 @@
 import Homepage__SectionHead from "./_section-head";
 import { ParamsLang } from "../types-general";
-import Image from "next/image";
 import Icon__LongArrow from "../../../components/assets/long-arrow";
 import supabaseClient from "@/supabase/client";
 import { getPageDictionary } from "../dictionaries";
@@ -33,12 +32,12 @@ const ProjectItem = ({
     <>
       <div className="w-full flex-1 relative overflow-hidden">
         {_p.thumbnail ? (
-          <Image
+          <img
             src={_p.thumbnail}
             alt={`Image ${_p.name}`}
-            className="block size-full object-cover transition-all group-hover:scale-110"
-            fill
-            unoptimized
+            className="absolute inset-0 block size-full object-cover transition-all group-hover:scale-110"
+            loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="size-full object-cover bg-gray-100 flex items-center justify-center">

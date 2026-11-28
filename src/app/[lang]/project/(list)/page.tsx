@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import ProjectPage__List from "./list";
 
-export const revalidate = 300;
+export const revalidate = 7200;
 
 export async function generateMetadata({
   params,
@@ -23,11 +23,6 @@ export async function generateMetadata({
   };
 }
 
-export default async function Projects({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) {
-  const aSearchParams = await searchParams;
-  return <ProjectPage__List searchParams={aSearchParams} />;
+export default async function Projects() {
+  return <ProjectPage__List />;
 }

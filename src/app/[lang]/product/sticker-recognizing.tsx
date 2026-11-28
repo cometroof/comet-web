@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ParamsLang } from "../types-general";
 import { getPageDictionary } from "../dictionaries";
 import { ProductDictionary } from "@/types/dictionary";
@@ -71,14 +70,14 @@ export default async function ProductPage__StickerRecognizing({
       <div className="right-0 -bottom-10 w-full  md:absolute md:-right-20 md:bottom-0 md:w-1/2 aspect-[4/2.6]">
         <div className="relative">
           <div className="relative size-full flex items-start justify-start">
-            <Image
+            <img
               className="size-full object-contain scale-150 mt-[76px] ml-20 md:scale-100 md:mt-0 md:ml-0"
               alt="sticker-product-information"
               src="https://comet-roof.my.id/images/zigzag-roof-stickerized-cropped2-1763576784954.webp"
               width={1000}
               height={1000}
-              quality={100}
-              unoptimized
+              loading="lazy"
+              decoding="async"
             />
           </div>
           {stickers.map((s, n) => {

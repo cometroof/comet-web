@@ -12,7 +12,7 @@ export default function LinkCategory({
   name: string;
   className?: string;
 }) {
-  const path = usePathname();
+  const path = usePathname().replace(/\/page\/\d+$/, "");
 
   function isActiveProject(link: string) {
     if (

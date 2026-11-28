@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Icon__LongArrow from "../assets/long-arrow";
 import { LangLink } from "./lang-link";
 import { truncateAtWord } from "@/lib/utils";
@@ -69,13 +68,14 @@ const ArticleItem = ({
         <div className="flex-1  flex flex-col lg:flex-row gap-4 lg:gap-10 items-start">
           {/*PART IMAGE*/}
           <div className="w-full aspect-[4/3] lg:w-1/3 relative overflow-hidden bg-app-light-gray">
-            <Image
+            <img
               alt={title}
               src={article.image}
               className="size-full object-cover  group-hover:scale-125 transition-all"
               width={100}
               height={100}
-              unoptimized
+              loading="lazy"
+              decoding="async"
             />
           </div>
           {/*PART CONTENT*/}

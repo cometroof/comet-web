@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ReactNode } from "react";
 import { withSticky, StickyInjectedProps } from "./with-sticky";
 import StickyWrapper from "./sticky-wrapper";
@@ -34,11 +33,12 @@ function SeparatorBannerBase({
         <div className="size-full relative">
           {imgUrl &&
             (optimized ? (
-              <Image
+              <img
                 src={imgUrl}
                 alt=""
-                className="size-full object-cover"
-                fill
+                className="absolute inset-0 size-full object-cover"
+                loading="lazy"
+                decoding="async"
               />
             ) : (
               <img
@@ -80,11 +80,12 @@ export function SeparatorBannerWithWrapper({
         <div className="size-full relative">
           {imgUrl &&
             (optimized ? (
-              <Image
+              <img
                 src={imgUrl}
                 alt=""
-                className="size-full object-cover"
-                fill
+                className="absolute inset-0 size-full object-cover"
+                loading="lazy"
+                decoding="async"
               />
             ) : (
               <img

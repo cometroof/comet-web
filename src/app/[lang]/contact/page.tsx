@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { getPageDictionary } from "../dictionaries";
 import { ParamsLang } from "../types-general";
 import FormContact from "./form-contact";
@@ -8,7 +7,7 @@ import FooterNew from "@/app/footer";
 import type { ContactDictionary, CommonDictionary } from "@/types/dictionary";
 import { Metadata } from "next";
 
-export const revalidate = 300;
+export const revalidate = 7200;
 
 export async function generateMetadata({
   params,
@@ -66,19 +65,23 @@ export default async function ContactPage({
               <div className="w-full lg:w-2/5">
                 <h2 className="text-heading1">{contact.coverage.heading}</h2>
                 <div className="mt-8 flex gap-10 items-center flex-wrap justify-start">
-                  <Image
+                  <img
                     src="/assets/mitra-10-logo.webp"
                     alt="Mitra 10"
                     title="Mitra 10"
                     width={153}
                     height={70}
+                    loading="lazy"
+                    decoding="async"
                   />
-                  <Image
+                  <img
                     src="/assets/csa-logo.webp"
                     alt="CSA"
                     title="CSA"
                     width={148}
                     height={108}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </div>
