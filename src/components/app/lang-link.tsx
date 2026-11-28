@@ -27,7 +27,9 @@ export function LangLink({
     if (onClick) onClick(e);
   };
 
+  // No lang param (e.g. the root 404): leave the href as is, middleware adds the locale.
   if (
+    lang &&
     typeof href === "string" &&
     href.startsWith("/") &&
     !href.startsWith(`/${lang}`)

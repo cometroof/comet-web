@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import supabaseClient from "@/supabase/client";
 import FooterNew from "@/app/footer";
 import { ParamsLang } from "../../types-general";
@@ -24,7 +25,7 @@ export async function generateStaticParams() {
     .from("projects")
     .select("slug")
     .order("order");
-  return data?.map((p) => p.slug) ?? [];
+  return data?.map((p) => ({ slug: p.slug })) ?? [];
 }
 
 export async function generateMetadata({
@@ -48,7 +49,7 @@ export async function generateMetadata({
   };
 }
 
-export const revalidate = 300;
+export const revalidate = 7200;
 
 export default async function ProjectDetail({
   params,
@@ -59,6 +60,7 @@ export default async function ProjectDetail({
   const _lang = lang || "en";
 
   const project = await getProject(slug);
+  if (!project) notFound();
 
   const text = (await getPageDictionary(
     _lang,

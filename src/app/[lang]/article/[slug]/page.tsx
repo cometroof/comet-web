@@ -6,6 +6,7 @@ import { id, enUS } from "date-fns/locale";
 import ArticleLatest from "./latest";
 import FooterNew from "@/app/footer";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { LangLink } from "@/components/app/lang-link";
 
 interface Props {
@@ -24,7 +25,7 @@ async function getData(slug: string) {
   ).data;
 }
 
-export const revalidate = 300;
+export const revalidate = 7200;
 
 export async function generateMetadata({
   params,
@@ -65,6 +66,7 @@ export default async function ArticleDetail({
   const { slug, lang } = await params;
   const _lang = lang || "en";
   const data = await getData(slug!);
+  if (!data) notFound();
   const title = _lang === "id" && data?.title_id ? data?.title_id : data?.title;
   return (
     <>
